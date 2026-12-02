@@ -11,7 +11,8 @@
 | 题目 | 题五 连续内存分配与碎片问题验证 |
 | 组号 | 待填 |
 | 成员 | 待填（五人） |
-| 演示网址 | 待填 |
+| 仓库地址 | https://github.com/weiyu-vv/os-memory-lab |
+| 演示网址 | https://weiyu-vv.github.io/os-memory-lab/ |
 | 当前版本 | `v0.1.0`（仓库初始化，接口未实现） |
 | 提交 commit | 提交时用 `git rev-parse HEAD` 填入提交说明 |
 
