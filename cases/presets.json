@@ -1,0 +1,25 @@
+{
+  "_note": "页面预置案例（负责人：成员四）。页面加载时读这个文件，把每组案例做成一个按钮。案例内容不要在这里重复定义，直接引用 cases/ 下的文件或用 caseId 对应。",
+  "presets": [
+    {
+      "caseId": "example-basic",
+      "label": "格式样例",
+      "hint": "两策略相同，用于确认页面渲染正常"
+    },
+    {
+      "caseId": "C1-fragment-fail",
+      "label": "碎片导致失败",
+      "hint": "重点看失败那一步的 maxFreeBlock"
+    },
+    {
+      "caseId": "C2-divergence",
+      "label": "策略分叉",
+      "hint": "两策略并排，从分叉点开始对比"
+    },
+    {
+      "caseId": "C3-order-sensitive",
+      "label": "顺序敏感",
+      "hint": "同一组操作换个顺序，结果不同"
+    }
+  ]
+}

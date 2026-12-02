@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>连续内存分配与碎片问题验证</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0 auto; padding: 2.5rem 1.5rem; max-width: 46rem;
+        font: 16px/1.75 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      }
+      h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+      .sub { color: #666; margin-top: 0; }
+      code { background: #f2f2f2; padding: .1em .35em; border-radius: 3px; font-size: .92em; }
+      table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+      th, td { border: 1px solid #ddd; padding: .45rem .6rem; text-align: left; vertical-align: top; }
+      th { background: #fafafa; font-weight: 600; }
+      .todo { background: #fff8e1; border-left: 4px solid #f0b400; padding: .8rem 1rem; margin: 1.4rem 0; }
+      footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; color: #888; font-size: .85rem; }
+    </style>
+  </head>
+  <body>
+    <h1>连续内存分配与碎片问题验证</h1>
+    <p class="sub">操作系统原理课内实践 · 题五</p>
+
+    <div class="todo">
+      <strong>这是占位页（负责人：成员四，D8 前替换）。</strong><br />
+      下一版要出现：带地址的内存布局、操作序列输入、单步 / 连续 / 重置、
+      首次适应与最佳适应并排对比、四个指标面板、失败原因诊断、预置案例按钮、导出轨迹 JSON。
+    </div>
+
+    <h2>已定的接口</h2>
+    <table>
+      <tr><th>文件</th><th>导出</th><th>负责人</th></tr>
+      <tr><td><code>src/core/model.js</code></td><td><code>createState</code> <code>cloneBlocks</code> <code>checkInvariants</code></td><td>成员一</td></tr>
+      <tr><td><code>src/core/allocator.js</code></td><td><code>alloc(state, size, id, strategy)</code></td><td>成员一</td></tr>
+      <tr><td><code>src/core/firstFit.js</code></td><td><code>pickFirstFit(blocks, request)</code></td><td>成员一</td></tr>
+      <tr><td><code>src/core/bestFit.js</code></td><td><code>pickBestFit(blocks, request)</code></td><td>成员二</td></tr>
+      <tr><td><code>src/core/freeArea.js</code></td><td><code>free(state, id)</code></td><td>成员三</td></tr>
+      <tr><td><code>src/core/metrics.js</code></td><td><code>metrics(state)</code></td><td>成员三</td></tr>
+      <tr><td><code>src/core/runner.js</code></td><td><code>runCase(caseObj, strategy)</code></td><td>全组共用</td></tr>
+    </table>
+
+    <h2>案例格式</h2>
+    <p>页面从 <code>cases/</code> 读取案例，格式见 <code>docs/spec.md</code> 第 9 节：</p>
+    <pre><code>{
+  "caseId": "C1-fragment-fail",
+  "size": 100,
+  "desc": "碎片导致失败",
+  "ops": [
+    { "op": "alloc", "id": 1, "size": 20 },
+    { "op": "free",  "id": 1 }
+  ]
+}</code></pre>
+
+    <p>
+      本地运行请走 <code>http://</code>（VS Code Live Server 或
+      <code>python -m http.server 8000 --directory src/ui</code>），
+      直接双击本文件时 ES module 会被浏览器拦截。
+    </p>
+
+    <footer>
+      版本 v0.1.0 · 未部署 · 见 <code>README.md</code> 与 <code>docs/spec.md</code>
+    </footer>
+  </body>
+</html>

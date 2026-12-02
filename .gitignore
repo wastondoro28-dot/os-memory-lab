@@ -1,0 +1,25 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.cache/
+
+# 提交包与压缩包（由 git tag 导出，不进仓库）
+*.zip
+*.7z
+*.rar
+提交包/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.swp
+~$*
+
+# 临时文件与本地配置
+*.log
+.env
+tmp/

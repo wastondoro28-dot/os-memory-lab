@@ -1,0 +1,11 @@
+{
+  "name": "os-memory-fragmentation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "操作系统原理课内实践 · 题五 连续内存分配与碎片问题验证",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/"
+  }
+}

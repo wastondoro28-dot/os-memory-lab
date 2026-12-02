@@ -1,0 +1,8 @@
+{
+  "caseId": "C1-fragment-fail",
+  "size": 100,
+  "desc": "碎片导致失败：空闲总量足够，但没有一个空闲块装得下申请。",
+  "expect": "",
+  "note": "填写要求（成员二）：\n1. 用不超过 20 步构造出至少一次 alloc 失败，失败时 freeTotal >= 申请量，且 maxFreeBlock < 申请量。\n2. 失败之后紧跟一次能够成功的申请，用来证明失败没有破坏状态。\n3. 在 expect 里先写预测，跑完再补实测：失败的步数、当时的 freeTotal / maxFreeBlock / freeBlockCount。\n4. 这组序列必须在首次适应与最佳适应下都跑一遍，两者现象可以不同，但都要记录下来。",
+  "ops": []
+}
