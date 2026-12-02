@@ -56,7 +56,8 @@ node --test tests/         # 不变量与算法测试
 │  ├─ core/         内存模型与算法（纯函数，不碰 DOM，可在 Node 里跑）
 │  └─ ui/           演示页面
 ├─ tests/           不变量与算法测试（node:test）
-└─ scripts/check.mjs
+├─ scripts/check.mjs
+└─ .github/         推 main 自动把 src/ui 发布到 GitHub Pages
 ```
 
 ## 五人分工
